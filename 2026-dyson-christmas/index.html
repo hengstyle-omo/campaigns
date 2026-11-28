@@ -43,11 +43,13 @@
     container-type: inline-size;
   }
   #welcome-account-title .welcome-coupon-line {
+    display: inline-block;
     white-space: nowrap;
-    font-size: clamp(9px, calc(4.3vw - 3px), 14px);
-    font-size: min(14px, 4.28cqi);
+    font-size: clamp(9px, calc(5.15vw - 4.55px), 14px);
+    font-size: min(14px, 5.15cqi);
     letter-spacing: 0;
   }
+  #welcome-account-title .welcome-coupon-name { color: var(--gold, #e5bd7e); }
   #welcome-video {
     display: block;
     width: 100%;
@@ -114,7 +116,7 @@
   <div class="welcome-intro">
    <div data-activity-missions="welcome-description"></div>
    <section id="welcome-account" aria-label="護照夾兌換券與簽到">
-    <p id="welcome-account-title"><span class="welcome-coupon-line">留下 Email，打卡滿 5 天領 Dyson 護照夾兌換券。</span><br>持券至 Dyson 專櫃任一消費，即贈護照夾。</p>
+    <p id="welcome-account-title"><span class="welcome-coupon-line">留Email，打卡5天領<span class="welcome-coupon-name">Dyson護照夾兌換券</span>。</span><br><span class="welcome-coupon-line">持券至Dyson專櫃任一消費，即贈護照夾。</span></p>
    </section>
    
    <div class="welcome-footer"><button id="welcome-start" class="gold-button" type="button">開始佈置水晶球</button></div>
