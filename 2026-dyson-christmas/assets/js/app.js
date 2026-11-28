@@ -107,6 +107,14 @@ function cloudCache(){
  if(canPreview()&&cloud.previewLoaded)safeWrite(previewCacheKey(cloud.email),{catalogRevision:BASE_CONFIG.scheduleRevision,pending:previewPending()});
 }
 function previewPersist(){previewScene={placement:{...preview.placement},layouts:JSON.parse(JSON.stringify(preview.layouts))};safeWrite(STORAGE_PREFIX+'preview',Core.transportState(preview));cloudScheduleSave();}
+function welcomeMarketingDefault(){
+  return !cloud.email&&$('welcome-account').contains($('progress-marketing'));
+}
+function renderMarketingCheckbox(){
+  $('progress-marketing').checked=cloud.marketingDirty
+    ?cloud.marketingDraft===true
+    :welcomeMarketingDefault()||(cloudEmail($('progress-email').value)===cloud.email&&cloud.consent);
+}
 function renderCloud(){
  const active=cloudEnabled(),admin=canPreview(),busy=cloud.loading||!!cloud.marketingSaving,pending=!!cloud.pendingCardTask||Object.keys(previewPending()).length>0,saving=!!cloud.saving||cloud.ready&&pending;
  $('progress-open').textContent='保存紀錄';
@@ -117,7 +125,7 @@ function renderCloud(){
  $('progress-current').hidden=!cloud.email;$('progress-email-label').textContent=cloud.email;$('progress-switch').disabled=busy;
  $('progress-email-field').hidden=!!cloud.email;
  if(cloud.email)$('progress-email').value=cloud.email;
- $('progress-email').disabled=busy;$('progress-marketing').disabled=busy;$('progress-marketing').checked=cloud.marketingDirty?cloud.marketingDraft===true:cloud.ready&&cloudEmail($('progress-email').value)===cloud.email&&cloud.consent;
+ $('progress-email').disabled=busy;$('progress-marketing').disabled=busy;renderMarketingCheckbox();
  $('progress-retry').hidden=!cloud.error||!active;
  const message=cloud.error||(cloud.loading?'正在背景同步進度，你可以先瀏覽與製作卡片。':cloud.marketingSaving?'正在保存行銷意願…':cloud.consentStatus|| (cloud.saving?'正在背景保存進度…':cloud.ready?'紀錄已保存，可用相同 Email 查看集點日期。':''));
  $('progress-message').textContent=message;$('progress-message').classList.toggle('is-busy',busy||saving&&!cloud.error);
@@ -268,6 +276,10 @@ async function saveCheckInAccount(){
     $('progress-email').focus();
     return;
   }
+  if(welcomeMarketingDefault()&&!cloud.marketingDirty){
+    cloud.marketingDirty=true;
+    cloud.marketingDraft=$('progress-marketing').checked;
+  }
   const consent=cloud.marketingDirty?cloud.marketingDraft:undefined;
   const saved=await cloudConnect(email,consent,{userInitiated:true}).catch(()=>false);
   if(saved&&$('draw-progress-fields').contains(document.activeElement)){
@@ -288,10 +300,7 @@ function markCardTask(format,method){
  renderBenefits();
 }
 $('progress-open').addEventListener('click',openProgress);
-$('progress-email').addEventListener('input',()=>{
- cloud.marketingDirty=false;cloud.marketingDraft=null;
- $('progress-marketing').checked=cloud.ready&&cloudEmail($('progress-email').value)===cloud.email&&cloud.consent;
-});
+$('progress-email').addEventListener('input',renderMarketingCheckbox);
 $('progress-marketing').addEventListener('change',()=>{cloud.marketingDirty=true;cloud.marketingDraft=$('progress-marketing').checked;cloud.consentStatus='';if(cloud.ready&&cloudEmail($('progress-email').value)===cloud.email)saveMarketingConsent();});
 $('progress-form').addEventListener('submit',event=>{event.preventDefault();void saveCheckInAccount();});
 $('progress-retry').addEventListener('click',async()=>{if(!cloud.ready){try{await cloudConnect($('progress-email').value||cloud.email,cloud.marketingDirty?cloud.marketingDraft:undefined,{userInitiated:true});}catch{}}else if(cloud.marketingDirty)await saveMarketingConsent();else await cloudFlush();});
@@ -613,17 +622,7 @@ function showDialog(id){const d=$(id);if(!d.open){d.showModal();document.dispatc
 
 // The welcome and activity dialogs share one introduction and Email form.
 const welcomeSeenKey=STORAGE_PREFIX+'welcome-seen-'+YEAR;
-const welcomeVideoSrc='./assets/video/dyson_2026_xmas_welcome.mp4?v=20261120-light';
-const welcomePosterSrc='./assets/video/dyson_2026_xmas_welcome.webp?v=20261118-0ccb0c56';
-let welcomeTimer=null,welcomeAttempt=0,welcomeCleaned=true;
-function welcomeMessage(message){$('welcome-status').textContent=message;}
-async function playWelcome(){
-  const video=$('welcome-video'),attempt=++welcomeAttempt;
-  if(!video.getAttribute('src')){video.src=welcomeVideoSrc;video.currentTime=0;}
-  $('welcome-play').hidden=true;welcomeMessage('正在準備你的聖誕旅程…');
-  try{await video.play();if(attempt!==welcomeAttempt||!welcomeMediaOpen()){if(!welcomeMediaOpen())video.pause();return;}welcomeMessage('靜音播放中 · 可隨時開始佈置水晶球');}
-  catch{if(attempt!==welcomeAttempt||!welcomeMediaOpen())return;$('welcome-play').hidden=false;welcomeMessage(video.error?'介紹影片暫時無法播放，可以直接開始佈置水晶球。':'點一下播放介紹，或直接開始佈置水晶球。');}
-}
+let welcomeCleaned=true;
 function welcomeMediaOpen(){return $('welcome-dialog').open;}
 function openWelcome({review=false,focusId}={}){
   const dialog=$('welcome-dialog');
@@ -633,19 +632,10 @@ function openWelcome({review=false,focusId}={}){
   $('welcome-rules').open=Boolean(focusId);
   $('welcome-notices').open=false;
   welcomeCleaned=false;
-  $('welcome-play').hidden=true;
-  $('welcome-play').textContent='播放介紹';
-  const video=$('welcome-video');
-  video.muted=true;
-  video.defaultMuted=true;
-  video.playsInline=true;
-  video.loop=false;
-  video.poster=welcomePosterSrc;
-  video.src=welcomeVideoSrc;
-  video.currentTime=0;
   $('welcome-account').append($('draw-progress-fields'));
   document.body.classList.add('welcome-visible');
   showDialog('welcome-dialog');
+  renderMarketingCheckbox();
   dialog.scrollTop=0;
   if(focusId){
     $(focusId).scrollIntoView({block:'nearest'});
@@ -653,30 +643,18 @@ function openWelcome({review=false,focusId}={}){
   }
   if(review)trackActivity('coupon_open',{unlocked_count:rewardProgress().unlockedCount});
   else trackActivity('welcome_view');
-  welcomeTimer=setTimeout(()=>{if(welcomeMediaOpen()&&video.readyState<3){$('welcome-play').hidden=false;welcomeMessage('影片載入較慢，可以直接開始佈置水晶球。');}},8000);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('welcome-play').hidden=false;welcomeMessage('點一下觀看介紹，或直接開始佈置水晶球。');}
-  else playWelcome();
 }
 function cleanupWelcome(){
   if(welcomeCleaned)return;
   welcomeCleaned=true;
-  ++welcomeAttempt;
-  clearTimeout(welcomeTimer);
-  const video=$('welcome-video');
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
   document.body.classList.remove('welcome-visible');
   $('draw-passport-account').append($('draw-progress-fields'));
+  renderMarketingCheckbox();
   if($('welcome-review-close').hidden)safeWrite(welcomeSeenKey,true);
 }
 function finishWelcome(){cleanupWelcome();closeDialog('welcome-dialog');}
 function closeActivityReview(){if(welcomeMediaOpen()&&!$('welcome-review-close').hidden)finishWelcome();}
 $('welcome-start').addEventListener('click',startWelcomeCollection);
-$('welcome-play').addEventListener('click',playWelcome);
-$('welcome-video').addEventListener('playing',()=>{clearTimeout(welcomeTimer);$('welcome-play').hidden=true;welcomeMessage('靜音播放中 · 可隨時開始佈置水晶球');});
-$('welcome-video').addEventListener('ended',()=>{const video=$('welcome-video');video.pause();video.removeAttribute('src');video.poster=welcomePosterSrc;video.load();$('welcome-play').hidden=true;welcomeMessage('布置屬於你的聖誕雪境。');});
-$('welcome-video').addEventListener('error',()=>{if(!welcomeMediaOpen())return;clearTimeout(welcomeTimer);$('welcome-play').hidden=false;welcomeMessage('介紹影片暫時無法播放，可以直接開始佈置水晶球。');});
 $('welcome-review-close').addEventListener('click',finishWelcome);
 $('welcome-dialog').addEventListener('keydown',event=>{
   if(event.key==='Escape'&&$('welcome-review-close').hidden){event.preventDefault();event.stopPropagation();}
@@ -685,6 +663,7 @@ $('welcome-dialog').addEventListener('cancel',event=>{if($('welcome-review-close
 $('welcome-dialog').addEventListener('close',()=>{if(!welcomeMediaOpen())cleanupWelcome();});
 
 const onboardingKey=STORAGE_PREFIX+'first-visit-guide-'+YEAR;
+const ONBOARDING_WAIT_FOR_FIRST_SNOW=7;
 let onboardingStep=safeRead(onboardingKey,0);
 if(onboardingStep===3)onboardingStep=4;
 let onboardingTarget=null;
@@ -751,9 +730,15 @@ function positionOnboarding(){
 function syncOnboarding({reveal=false}={}){
   const guide=$('onboarding-guide');
   const dialog=Array.from(document.querySelectorAll('dialog[open]')).at(-1);
+  const firstSnowAvailable=dayState(1)==='owned';
+  if(firstSnowAvailable&&onboardingStep===ONBOARDING_WAIT_FOR_FIRST_SNOW){
+    onboardingStep=1;
+    safeWrite(onboardingKey,onboardingStep);
+  }
   let step=onboardingStep,target=null,moveDay=null;
-  if(step>0&&step<6&&dayState(1)==='owned'){
-    if(step<=2){
+  if(step>0&&step<6){
+    if(!firstSnowAvailable&&step<=2)step=4;
+    if(firstSnowAvailable&&step<=2){
       if(isPlaced(1)){
         if(!dialog||dialog.id==='mobile-collection'){onboardingStep=step=4;safeWrite(onboardingKey,step);}
       }
@@ -798,7 +783,7 @@ function syncOnboarding({reveal=false}={}){
   target.classList.add('onboarding-target');
   target.setAttribute('aria-describedby','onboarding-message');
   const message=step===4?(moveDay?'直接拖曳球內的'+item(moveDay).name+'，試著調整擺放位置。':'點選球內裝飾，即可直接拖曳調整位置。'):onboardingMessages[step];
-  const displayMessage=mobileViewport.matches&&step===1?(dialog?.id==='mobile-collection'?'在這裡挑選裝飾，點一下就能放進水晶球。':'按「佈置水晶球」，挑選裝飾並調整位置。'):message;
+  const displayMessage=!firstSnowAvailable&&step===4?message+' 12/01 解鎖第一場雪。':mobileViewport.matches&&step===1?(dialog?.id==='mobile-collection'?'在這裡挑選裝飾，點一下就能放進水晶球。':'按「佈置水晶球」，挑選裝飾並調整位置。'):message;
   if($('onboarding-message').textContent!==displayMessage)$('onboarding-message').textContent=displayMessage;
   $('onboarding-done').hidden=step!==4;
   if(reveal){
@@ -808,10 +793,11 @@ function syncOnboarding({reveal=false}={}){
   positionOnboarding();
 }
 function completeOnboardingMove(){
-  if(onboardingStep!==4)return;
+  const beforeFirstSnow=dayState(1)!=='owned'&&(onboardingStep===1||onboardingStep===2);
+  if(onboardingStep!==4&&!beforeFirstSnow)return;
   editMode=false;
   selectItem(null);
-  setOnboardingStep(5);
+  setOnboardingStep(beforeFirstSnow?ONBOARDING_WAIT_FOR_FIRST_SNOW:5);
   renderUI();
 }
 $('onboarding-skip').addEventListener('click',()=>{
@@ -2791,6 +2777,7 @@ async function initialise(){
   for(const [d,src] of Object.entries(ASSETS.custom||{}))if(ownedDays().includes(Number(d)))try{customAssets.set(Number(d),{src,image:await imageLoad(src)});}catch{}
   sceneReady=true;timing.sceneReadyMs=Math.round(performance.now()-timing.started);renderUI();resize();syncGlobeAnimation();
   if(!mobileViewport.matches&&onboardingStep===2&&!isPlaced(1)&&dayState(1)==='owned'&&!document.querySelector('dialog[open]'))await openDay(1);
+  else if(onboardingStep>0&&onboardingStep<6&&!document.querySelector('dialog[open]'))syncOnboarding({reveal:true});
   openDatabase().then(()=>{sprites.clear();renderUI();drawFrame(0,performance.now());}).catch(()=>{});
  }catch(error){$('scene-loading').hidden=false;$('scene-loading').classList.remove('is-busy');$('scene-loading').textContent='素材尚未載入，請重新整理。';status(error.message,{persistent:true});}
 }
@@ -2870,6 +2857,10 @@ document.addEventListener('click',event=>{
 
 window.__DYSON_GAME__={analyticsAllowed,cloud:{enabled:cloudEnabled,connect:cloudConnect,flush:cloudFlush,canPreview,status:()=>({ready:cloud.ready,email:cloud.email,error:cloud.error,saving:!!cloud.saving,marketingSaving:!!cloud.marketingSaving,previewLoaded:cloud.previewLoaded,previewPending:Object.keys(previewPending()).length>0,hasExclusive:cloud.hasExclusive})},Core,claimDay,openDay,setPreview,exitPreview,participationDates,dayState,rewardProgress,rewards,state:()=>state(),live:()=>live,preview:()=>preview,items,applyConfig,constrain,getLayout,selected:()=>selectedDay,selectItem,moveSelected,renderUI,ready:()=>sceneReady,snapshotSprite:d=>loadSprite(d)?.image,cards:{count:cardCount,validate:validateCard,capture:captureCardScene,open:openChristmasCard,render:renderChristmasCard,download:downloadChristmasCard,share:shareChristmasCard,snapshot:()=>cardSnapshot,capturedAt:()=>cardCapturedAt,shareMetadata:cardShareMetadata,blob:()=>cardBlob,format:cardFormat,generate:generateCardMedia,outputs:()=>cardMediaOutputs,renderer:createCardMovieRenderer,limits:CARD_LIMITS,cancel:cancelCardExport,record:startCardRecording,stopRecord:stopCardRecording,deleteRecord:deleteCardRecording,mixAudio:mixCardAudio,voice:()=>cardVoiceBuffer,exporting:()=>cardExportBusy},diagnostics:()=>({timing:{...timing},errors:[...spriteErrors],assetSources:{builtin:builtinAssets.size,custom:customAssets.size},objects:placedObjects(),effects:frameEffects,showUntil,showStarted,view:SCENE_VIEW,music:{currentTrackId,musicEnabled,musicPlaying,showMusic},sprites:[...sprites].map(([day,s])=>({day,bounds:s.bounds})),regions:hitRegions.map(r=>r.rect)})};
 if(!safeRead(welcomeSeenKey,false))openWelcome();
+else if(!onboardingStep){
+  onboardingStep=1;
+  safeWrite(onboardingKey,onboardingStep);
+}
 // Reconcile animation state after any modal opens or closes.
 document.addEventListener('dyson-dialog-change',()=>queueMicrotask(syncGlobeAnimation));
 document.addEventListener('toggle',event=>{if(event.target.tagName==='DIALOG')queueMicrotask(syncGlobeAnimation);},true);

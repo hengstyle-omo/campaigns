@@ -20,6 +20,40 @@
 <meta name="twitter:description" content="下載或分享卡片一次，即可天天抽千元優惠券，打卡滿 5 天解鎖靠櫃禮兌換券，持券消費贈 Dyson 護照夾（價值 $1,080）。">
 <meta name="twitter:image" content="https://hengstyle-omo.github.io/campaigns/2026-dyson-christmas/assets/images/welcome/dyson_2026_xmas_welcome_share.jpg">
 <meta name="twitter:image:alt" content="Dyson 聖誕雪境水晶球">
+<style>
+  #welcome-dialog #welcome-title {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  #welcome-title .welcome-title-detail {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  #welcome-dialog #welcome-account-title {
+    margin: 0 0 5px;
+    color: #e7e5df;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  #welcome-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e5bd7e40;
+    border-radius: 10px;
+  }
+  #welcome-dialog #progress-marketing { accent-color: #e8be7c; }
+  @media (max-width: 360px) {
+    #welcome-dialog #welcome-title { gap: 4px; font-size: 13px; }
+    #welcome-title .welcome-title-detail { font-size: 11px; }
+  }
+</style>
 </head>
 <body>
 <template id="activity-missions-template">
@@ -30,7 +64,7 @@
  <nav class="activity-jumps" aria-label="聖誕闖關任務">
    <div class="mission-primary"><b class="mission-number">01</b><strong>聖誕雪境</strong><span>天天解鎖<br>聖誕擺設</span></div>
    <div><b class="mission-number">02</b><strong>購物優惠</strong><span>天天拆禮<br>抽千元券</span></div>
-   <div><b class="mission-number">03</b><strong>獨家好禮</strong><span>每日簽到<br>累積打卡</span></div>
+   <div><b class="mission-number">03</b><strong>獨家好禮</strong><span>累計打卡<br>享靠櫃禮</span></div>
   </nav>
 </template>
 <template id="activity-rules-template">
@@ -64,12 +98,12 @@
 <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-description">
  <button id="welcome-review-close" class="dialog-close" type="button" aria-label="關閉" hidden>×</button>
  <div id="welcome-overview"><div id="welcome-content" class="welcome-content">
-  <h2 id="welcome-title" tabindex="-1" autofocus>Dyson 聖誕雪境</h2>
-  <div class="welcome-media"><video id="welcome-video" muted playsinline preload="none" aria-label="聖誕活動玩法介紹"></video><div class="welcome-media-toolbar"><p id="welcome-status" class="welcome-status sr-only" role="status" aria-live="polite"></p><button id="welcome-play" type="button" hidden>播放介紹</button></div></div>
+  <h2 id="welcome-title" tabindex="-1" autofocus>Dyson 聖誕倒數日曆<span class="welcome-title-detail">12/01–25｜天天解鎖享好禮</span></h2>
+  <div class="welcome-media"><img id="welcome-cover" src="./assets/video/dyson_2026_xmas_welcome.webp?v=20261118-0ccb0c56" width="1080" height="1920" alt="Dyson 聖誕水晶球"></div>
   <div class="welcome-intro">
    <div data-activity-missions="welcome-description"></div>
-   <section id="welcome-account" aria-labelledby="welcome-account-title">
-    <h3 id="welcome-account-title">留下 Email，打卡滿 5 天領護照夾兌換券</h3>
+   <section id="welcome-account" aria-label="護照夾兌換券與簽到">
+    <p id="welcome-account-title">留下 Email，打卡滿 5 天領 Dyson 護照夾兌換券。<br>持券至 Dyson 專櫃<strong>任一消費</strong>，即贈護照夾。</p>
    </section>
    
    <div class="welcome-footer"><button id="welcome-start" class="gold-button" type="button">開始佈置水晶球</button></div>
@@ -191,7 +225,7 @@
       <ol id="draw-passport-days" class="participation-grid draw-passport-days" aria-label="五天簽到進度"></ol>
       <details id="draw-passport-account" class="draw-passport-extra">
         <summary>管理保存紀錄</summary>
-        <div id="draw-progress-fields" class="welcome-progress"><div id="progress-current" hidden><p>目前使用 <strong id="progress-email-label"></strong></p><button id="progress-switch" type="button">切換 Email</button></div><form id="progress-form" novalidate><label id="progress-email-field" for="progress-email"><span id="progress-email-caption">你的 Email</span><input id="progress-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></label><div class="progress-consent-row"><label class="progress-consent"><input id="progress-marketing" type="checkbox"><span>接收 Dyson 優惠與新品（選填）</span></label><a href="https://docs.google.com/document/d/1t16XzusKmtd05-ndbZZWI5BFOdslWheB/edit" target="_blank" rel="noopener noreferrer" aria-label="個人資料告知暨同意書">個資告知</a></div><button id="progress-submit" class="gold-button" type="submit">保存並簽到</button></form><p id="progress-message" role="status" aria-live="polite"></p><button id="progress-retry" type="button" hidden>重試同步</button></div>
+        <div id="draw-progress-fields" class="welcome-progress"><div id="progress-current" hidden><p>目前使用 <strong id="progress-email-label"></strong></p><button id="progress-switch" type="button">切換 Email</button></div><form id="progress-form" novalidate><label id="progress-email-field" for="progress-email"><span id="progress-email-caption">你的 Email</span><input id="progress-email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com"></label><div class="progress-consent-row"><label class="progress-consent"><input id="progress-marketing" type="checkbox"><span>接收 Dyson 優惠與新品</span></label><a href="https://docs.google.com/document/d/1t16XzusKmtd05-ndbZZWI5BFOdslWheB/edit" target="_blank" rel="noopener noreferrer" aria-label="個人資料告知暨同意書">個資說明</a></div><button id="progress-submit" class="gold-button" type="submit">保存並簽到</button></form><p id="progress-message" role="status" aria-live="polite"></p><button id="progress-retry" type="button" hidden>重試同步</button></div>
       </details>
       <details class="draw-passport-extra">
         <summary>兌換說明</summary>
@@ -312,6 +346,6 @@
 <script src="./assets/js/analytics.js?v=20261120-production-133r1"></script>
 <script src="./assets/js/gift-effects.js?v=20261120-production-133r1"></script>
 <script src="./assets/js/gift-draw.js?v=20261125-draw-once"></script>
-<script src="./assets/js/app.js?v=20261125-starter-items-r2"></script>
+<script src="./assets/js/app.js?v=20261128-welcome-guide"></script>
 
 </body></html>
