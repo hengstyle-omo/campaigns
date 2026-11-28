@@ -624,6 +624,13 @@ function showDialog(id){const d=$(id);if(!d.open){d.showModal();document.dispatc
 const welcomeSeenKey=STORAGE_PREFIX+'welcome-seen-'+YEAR;
 let welcomeCleaned=true;
 function welcomeMediaOpen(){return $('welcome-dialog').open;}
+function resetWelcomeVideo(){
+  const video=$('welcome-video');
+  if(!video.hasAttribute('src'))return;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+}
 function openWelcome({review=false,focusId}={}){
   const dialog=$('welcome-dialog');
   if(dialog.open)return;
@@ -635,6 +642,10 @@ function openWelcome({review=false,focusId}={}){
   $('welcome-account').append($('draw-progress-fields'));
   document.body.classList.add('welcome-visible');
   showDialog('welcome-dialog');
+  const video=$('welcome-video');
+  video.muted=true;
+  video.src=video.dataset.videoSrc;
+  video.play().catch(()=>{});
   renderMarketingCheckbox();
   dialog.scrollTop=0;
   if(focusId){
@@ -647,6 +658,7 @@ function openWelcome({review=false,focusId}={}){
 function cleanupWelcome(){
   if(welcomeCleaned)return;
   welcomeCleaned=true;
+  resetWelcomeVideo();
   document.body.classList.remove('welcome-visible');
   $('draw-passport-account').append($('draw-progress-fields'));
   renderMarketingCheckbox();
@@ -655,6 +667,7 @@ function cleanupWelcome(){
 function finishWelcome(){cleanupWelcome();closeDialog('welcome-dialog');}
 function closeActivityReview(){if(welcomeMediaOpen()&&!$('welcome-review-close').hidden)finishWelcome();}
 $('welcome-start').addEventListener('click',startWelcomeCollection);
+$('welcome-video').addEventListener('ended',resetWelcomeVideo);
 $('welcome-review-close').addEventListener('click',finishWelcome);
 $('welcome-dialog').addEventListener('keydown',event=>{
   if(event.key==='Escape'&&$('welcome-review-close').hidden){event.preventDefault();event.stopPropagation();}
