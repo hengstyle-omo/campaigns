@@ -29,9 +29,13 @@
     font-size: 22px;
     font-weight: 700;
     letter-spacing: 0;
+    container-type: inline-size;
+  }
+  #welcome-dialog #welcome-title > span {
+    font-size: inherit;
+    font-size: min(1em, 4.55cqi);
   }
   #welcome-title .welcome-title-detail {
-    font-size: 15px;
     font-weight: 400;
   }
   #welcome-dialog #welcome-account-title {
@@ -59,12 +63,10 @@
   }
   #welcome-dialog #progress-marketing { accent-color: #e8be7c; }
   @media (max-width: 760px) {
-    #welcome-dialog #welcome-title { gap: 6px; font-size: 16px; }
-    #welcome-title .welcome-title-detail { font-size: 13px; }
+    #welcome-dialog #welcome-title { gap: 4px; font-size: clamp(11px, calc(4.55vw - 2.65px), 15px); }
   }
   @media (max-width: 360px) {
-    #welcome-dialog #welcome-title { gap: 2px; font-size: 14px; letter-spacing: -.35px; }
-    #welcome-title .welcome-title-detail { font-size: 11px; }
+    #welcome-dialog #welcome-title { gap: 2px; }
   }
 </style>
 </head>
