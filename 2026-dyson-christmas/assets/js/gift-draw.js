@@ -45,6 +45,7 @@
   const prizeClaim = byId('draw-prize-claim');
   const wallet = byId('draw-wallet');
   const giftGroup = byId('draw-gifts');
+  const mobileDrawReminder = byId('mobile-draw-reminder');
   const passportButton = byId('draw-passport-open');
   const passportTicket = byId('draw-passport-ticket');
   const stage = byId('draw-stage');
@@ -400,6 +401,7 @@
     const prize = opening ? null : day?.result?.prize;
     const unlocked = validDate(activeDate) && Boolean(day || cardCompleted);
     const canOpen = unlocked && !played && !pending;
+    if (mobileDrawReminder) mobileDrawReminder.hidden = !canOpen;
     const bonusOption = mode.querySelector('option[value="bonus"]');
     const winOption = mode.querySelector('option[value="win"]');
     bonusOption.disabled = !pool.includes('bonus');
@@ -599,6 +601,10 @@
   }
 
   byId('draw-result-open').addEventListener('click', openResult);
+  mobileDrawReminder?.addEventListener('click', () => {
+    byId('draw-heading').focus({ preventScroll: true });
+    byId('draw-stage').scrollIntoView({ block: 'center' });
+  });
   byId('draw-view').addEventListener('click', () => byId('draw-coupons').focus({ preventScroll: true }));
   window.addEventListener('storage', event => {
     if (event.key === drawKey || event.key === null) render();

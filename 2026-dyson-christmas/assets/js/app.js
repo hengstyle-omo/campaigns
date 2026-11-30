@@ -677,13 +677,15 @@ $('welcome-dialog').addEventListener('close',()=>{if(!welcomeMediaOpen())cleanup
 
 const onboardingKey=STORAGE_PREFIX+'first-visit-guide-'+YEAR;
 const ONBOARDING_WAIT_FOR_FIRST_SNOW=7;
+const ONBOARDING_MOBILE_CALENDAR=8;
 let onboardingStep=safeRead(onboardingKey,0);
 if(onboardingStep===3)onboardingStep=4;
 let onboardingTarget=null;
 const onboardingMessages={
   1:'點開 12/01「第一場雪」，看看你的第一份聖誕收藏。',
   2:'按「放入水晶球」，讓第一場雪飄進球裡。',
-  5:'下載或分享卡片一次，天天抽 Dyson $1,000 優惠券！'
+  5:'下載或分享卡片一次，天天抽 Dyson $1,000 優惠券！',
+  [ONBOARDING_MOBILE_CALENDAR]:'每天解鎖一件新的聖誕裝飾。點「每日解鎖」查看倒數日曆。'
 };
 function setOnboardingStep(step){
   onboardingStep=step;
@@ -749,6 +751,10 @@ function syncOnboarding({reveal=false}={}){
     safeWrite(onboardingKey,onboardingStep);
   }
   let step=onboardingStep,target=null,moveDay=null;
+  if(step===ONBOARDING_MOBILE_CALENDAR){
+    if(!mobileViewport.matches)step=5;
+    else if(!dialog)target=$('mobile-calendar-toggle');
+  }
   if(step>0&&step<6){
     if(!firstSnowAvailable&&step<=2)step=4;
     if(firstSnowAvailable&&step<=2){
@@ -798,7 +804,9 @@ function syncOnboarding({reveal=false}={}){
   const message=step===4?(moveDay?'直接拖曳球內的'+item(moveDay).name+'，試著調整擺放位置。':'點選球內裝飾，即可直接拖曳調整位置。'):onboardingMessages[step];
   const displayMessage=!firstSnowAvailable&&step===4?message+' 12/01 解鎖第一場雪。':mobileViewport.matches&&step===1?(dialog?.id==='mobile-collection'?'在這裡挑選裝飾，點一下就能放進水晶球。':'按「佈置水晶球」，挑選裝飾並調整位置。'):message;
   if($('onboarding-message').textContent!==displayMessage)$('onboarding-message').textContent=displayMessage;
-  $('onboarding-done').hidden=step!==4;
+  const next=$('onboarding-done');
+  next.hidden=step!==4&&step!==ONBOARDING_MOBILE_CALENDAR;
+  next.textContent=step===ONBOARDING_MOBILE_CALENDAR?'下一步':'完成';
   if(reveal){
     revealOnboardingTarget(target);
     if(!target.disabled)target.focus({preventScroll:true});
@@ -810,6 +818,13 @@ function completeOnboardingMove(){
   if(onboardingStep!==4&&!beforeFirstSnow)return;
   editMode=false;
   selectItem(null);
+  if(mobileViewport.matches){
+    closeDialog('mobile-collection');
+    restoreMobileGlobe();
+    setOnboardingStep(ONBOARDING_MOBILE_CALENDAR);
+    renderUI();
+    return;
+  }
   setOnboardingStep(beforeFirstSnow?ONBOARDING_WAIT_FOR_FIRST_SNOW:5);
   renderUI();
 }
@@ -818,7 +833,10 @@ $('onboarding-skip').addEventListener('click',()=>{
   setOnboardingStep(6);
   target?.focus({preventScroll:true});
 });
-$('onboarding-done').addEventListener('click',completeOnboardingMove);
+$('onboarding-done').addEventListener('click',()=>{
+  if(onboardingStep===ONBOARDING_MOBILE_CALENDAR)setOnboardingStep(5);
+  else completeOnboardingMove();
+});
 $('item-dialog').addEventListener('close',()=>{
   syncOnboarding({reveal:onboardingStep===2});
 });
@@ -1143,7 +1161,11 @@ $('mobile-calendar-toggle').addEventListener('click',event=>{
   if(expanded)trackActivity('calendar_expand');
 });
 $('mobile-collection-open').addEventListener('click',openMobileCollection);
-$('mobile-collection').addEventListener('close',restoreMobileGlobe);
+$('mobile-collection').addEventListener('close',()=>{
+  restoreMobileGlobe();
+  if(mobileViewport.matches&&onboardingStep===4&&onboardingTarget===canvas&&!document.querySelector('dialog[open]'))completeOnboardingMove();
+  else syncOnboarding();
+});
 $('mobile-collection-pages').addEventListener('scroll',syncMobileCollectionPage,{passive:true});
 $('mobile-collection-prev').addEventListener('click',()=>moveMobileCollectionPage(-1));
 $('mobile-collection-next').addEventListener('click',()=>moveMobileCollectionPage(1));
@@ -2096,7 +2118,8 @@ async function captureCardScene(){
 async function openChristmasCard(){
   if(!sceneReady||cardCapturing)return;
   collapseSimulation();const wasOpen=$('card-dialog').open;showDialog('card-dialog');
-  if(onboardingStep===5)setOnboardingStep(6);else syncOnboarding();
+  if(onboardingStep===5||(!mobileViewport.matches&&onboardingStep===ONBOARDING_MOBILE_CALENDAR))setOnboardingStep(6);
+  else syncOnboarding();
   if(mobileViewport.matches&&!wasOpen)$('card-dialog').scrollTop=0;
   if(!wasOpen){
     cardFormReadyTracked=false;
@@ -2229,6 +2252,7 @@ function goToGiftDraw(){
   }));
 }
 $('draw-from-card').addEventListener('click',goToGiftDraw);
+$('card-dialog').addEventListener('close',()=>syncOnboarding());
 $('card-form').addEventListener('submit',e=>e.preventDefault());
 for(const name of ['recipient','message','signature']){
   $(`card-${name}`).addEventListener('input',e=>{if(!e.isComposing)renderChristmasCard();});
@@ -2790,7 +2814,7 @@ async function initialise(){
   for(const [d,src] of Object.entries(ASSETS.custom||{}))if(ownedDays().includes(Number(d)))try{customAssets.set(Number(d),{src,image:await imageLoad(src)});}catch{}
   sceneReady=true;timing.sceneReadyMs=Math.round(performance.now()-timing.started);renderUI();resize();syncGlobeAnimation();
   if(!mobileViewport.matches&&onboardingStep===2&&!isPlaced(1)&&dayState(1)==='owned'&&!document.querySelector('dialog[open]'))await openDay(1);
-  else if(onboardingStep>0&&onboardingStep<6&&!document.querySelector('dialog[open]'))syncOnboarding({reveal:true});
+  else if(((onboardingStep>0&&onboardingStep<6)||onboardingStep===ONBOARDING_MOBILE_CALENDAR)&&!document.querySelector('dialog[open]'))syncOnboarding({reveal:true});
   openDatabase().then(()=>{sprites.clear();renderUI();drawFrame(0,performance.now());}).catch(()=>{});
  }catch(error){$('scene-loading').hidden=false;$('scene-loading').classList.remove('is-busy');$('scene-loading').textContent='素材尚未載入，請重新整理。';status(error.message,{persistent:true});}
 }
