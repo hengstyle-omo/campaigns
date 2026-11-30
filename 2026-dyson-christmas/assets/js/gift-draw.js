@@ -525,6 +525,13 @@
     try {
       recorded = await withDrawLock(() => record(attempt));
       if (recorded) {
+        if (isProduction && attempt.key === formalDrawKey) {
+          const rewardId = recorded.prize ? prizes[recorded.prize]?.rewardId : undefined;
+          window.DysonAnalytics?.track('gift_draw', {
+            draw_result: rewardId ? 'win' : 'miss',
+            ...(rewardId ? { coupon_id: rewardId } : {})
+          });
+        }
         render();
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           const duration = giftOpeningDuration + (touch ? touchPreviewDuration : 0);

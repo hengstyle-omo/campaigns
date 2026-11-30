@@ -937,7 +937,9 @@ function calendarMusicMark(){
 function renderDesktopCalendarCell(button,day,{flip=false}={}){
   const locked=dayState(day)==='future';
   const placed=!locked&&isPlaced(day);
-  const revealed=!locked&&(placed||Object.hasOwn(state().claimed,day)||(previewDate?previewCalendarReveals:revealedCalendarDays).has(day));
+  const revealedDays=previewDate?previewCalendarReveals:revealedCalendarDays;
+  const recordedClaim=(previewDate||IS_TEST)&&Object.hasOwn(state().claimed,day);
+  const revealed=!locked&&(placed||recordedClaim||revealedDays.has(day));
   const date=`12/${String(day).padStart(2,'0')}`;
   const name=revealed?item(day).name:calendarName(day);
   const music=calendarMusic(day);
