@@ -2056,7 +2056,7 @@ function paintChristmasCard(data,c=$('card-preview'),photo=cardSnapshot,dimensio
   const p=CARD_LAYOUT.photo;
   if(photo){cx.save();cardRoundedRect(cx,p.x,p.y,p.width,p.height,p.radius);cx.clip();cx.drawImage(photo,p.x,p.y,p.width,p.height);cx.restore();cx.strokeStyle='#e5bd7e66';cardRoundedRect(cx,p.x,p.y,p.width,p.height,p.radius);cx.stroke();}
   cx.textAlign='left';cx.fillStyle='#e8c58f';cx.font=`500 42px ${CARD_FONT}`;
-  cx.fillText(data.errors.recipient?'給，特別的你':`給 ${data.recipient}`,110,CARD_LAYOUT.recipientY);
+  cx.fillText(data.errors.recipient?'特別的你':data.recipient,110,CARD_LAYOUT.recipientY);
   const messageValid=!data.errors.message;
   cx.fillStyle=messageValid?'#f4eee4':'#a6a8ae';cx.font=`400 ${messageValid?data.layout.size:40}px ${CARD_FONT}`;cx.textBaseline='middle';
   const lines=messageValid?data.layout.lines:[data.message.trim()?'內容超出卡片範圍，請調整後再製作。':'把想說的話，留在這片聖誕雪境裡。'];
@@ -2064,7 +2064,7 @@ function paintChristmasCard(data,c=$('card-preview'),photo=cardSnapshot,dimensio
   lines.forEach((line,k)=>cx.fillText(line,CARD_LAYOUT.message.x,messageCenter+(k-(lines.length-1)/2)*lineHeight));
   if(data.signature.trim()&&!data.errors.signature){cx.textAlign='right';cx.textBaseline='middle';cx.font=`400 40px ${CARD_FONT}`;cx.fillStyle='#e8c58f';cx.fillText(`— ${data.signature}`,1090,CARD_LAYOUT.signatureY);}
   cx.textAlign='center';cx.textBaseline='middle';
-  cx.fillStyle='#b9a488';cx.font=`400 22px ${CARD_FONT}`;cx.fillText(cardCapturedAt?`dyson · ${cardCapturedAt} · UTC+8`:'dyson',600,CARD_LAYOUT.footerY);
+  cx.fillStyle='#b9a488';cx.font=`400 22px ${CARD_FONT}`;cx.fillText(cardCapturedAt?`dyson · ${cardCapturedAt}`:'dyson',600,CARD_LAYOUT.footerY);
   c.setAttribute('aria-label',data.valid?`聖誕卡片預覽，送給 ${data.recipient}。${data.message}${data.signature.trim()?`，署名 ${data.signature}`:''}`:'聖誕卡片預覽，請完成欄位或調整超出限制的內容。');
 }
 function updateCardButtons(){
