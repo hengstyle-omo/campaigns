@@ -127,7 +127,7 @@ function renderCloud(){
  if(cloud.email)$('progress-email').value=cloud.email;
  $('progress-email').disabled=busy;$('progress-marketing').disabled=busy;renderMarketingCheckbox();
  $('progress-retry').hidden=!cloud.error||!active;
- const message=cloud.error||(cloud.loading?'正在背景同步進度，你可以先瀏覽與製作卡片。':cloud.marketingSaving?'正在保存行銷意願…':cloud.consentStatus|| (cloud.saving?'正在背景保存進度…':cloud.ready?'紀錄已保存，可用相同 Email 查看集點日期。':''));
+ const message=cloud.error||(cloud.loading?'正在同步簽到紀錄，請稍候。請等畫面顯示「進度已保存」，才算簽到成功。':cloud.marketingSaving?'正在保存行銷意願…':cloud.consentStatus|| (cloud.saving?'正在背景保存進度…':cloud.ready?'紀錄已保存，可用相同 Email 查看集點日期。':''));
  $('progress-message').textContent=message;$('progress-message').classList.toggle('is-busy',busy||saving&&!cloud.error);
  for(const id of ['quick-sim-toggle','studio-open'])$(id).hidden=!admin;
  if(!admin){$('quick-sim-panel').hidden=true;$('preview-banner').hidden=true;}
