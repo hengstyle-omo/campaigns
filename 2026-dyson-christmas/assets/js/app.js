@@ -22,9 +22,9 @@ const Core = {
     if(Object.hasOwn(claimed,String(day)))return 'owned';
     return today>=1&&today<=25&&day<=today?'current':'missed';
   },
-  taipeiTimestamp(date=new Date()){
-    const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).filter(v=>v.type!=='literal').map(v=>[v.type,v.value]));
-    return `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}`;
+  taipeiTimestamp(date=new Date(),includeSeconds=false){
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:includeSeconds?'2-digit':undefined,hourCycle:'h23'}).formatToParts(date).filter(v=>v.type!=='literal').map(v=>[v.type,v.value]));
+    return `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}${includeSeconds?`:${p.second}`:''}`;
   },
   participationDates(visits,throughDate,year=2026){
     const valid=new RegExp('^'+year+'-12-(?:0[1-9]|1[0-9]|2[0-5])$');
@@ -2133,7 +2133,8 @@ async function openChristmasCard(){
 function downloadChristmasCard(){
   const blob=currentCardBlob();if(!blob||!validateCard().valid||cardExportBusy)return false;
   const url=URL.createObjectURL(blob),link=el('a');
-  link.href=url;link.download=`dyson-christmas-card.${cardFormat()}`;link.hidden=true;
+  const timestamp=Core.taipeiTimestamp(new Date(),true).replace(/[/:]/g,'').replace(' ','-');
+  link.href=url;link.download=`dyson-christmas-card-${timestamp}.${cardFormat()}`;link.hidden=true;
   $('card-dialog').append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),10000);
   markCardTask(cardFormat(),'download');updateCardButtons();trackActivity('card_download',{card_format:cardFormat()});
