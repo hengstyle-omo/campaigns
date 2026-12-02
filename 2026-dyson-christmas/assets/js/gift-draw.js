@@ -187,6 +187,7 @@
         : id === 'bonus' && activeDate < bonusDate ? '12/20 加入抽獎' : '尚未抽中';
       const details = document.createElement(id === 'bonus' ? 'a' : 'button');
       details.className = 'draw-coupon-details';
+      details.dataset.analyticsButton = id === 'bonus' ? '了解更多 Dyson 資訊' : '了解產品｜' + name;
       if (id === 'bonus') {
         details.textContent = '了解更多 Dyson 資訊';
         details.href = 'https://shop.hengstyle.com/site/dyson';

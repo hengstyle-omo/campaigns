@@ -145,7 +145,7 @@
  <p id="admin-auth-description">此帳號需要驗證碼，才能載入進度與日期模擬。</p><p id="admin-auth-email" class="admin-auth-email"></p>
  <form id="admin-auth-form"><label for="admin-auth-code">管理員驗證碼<input id="admin-auth-code" type="password" minlength="16" maxlength="128" autocomplete="current-password" required></label><p id="admin-auth-message" role="status" aria-live="polite"></p><div class="admin-auth-actions"><button id="admin-auth-cancel" type="button">切換 Email</button><button id="admin-auth-submit" class="gold-button" type="submit">驗證並繼續</button></div></form>
 </dialog>
-<header class="site-header"><a class="brand" href="https://shop.hengstyle.com/site/dyson" target="_blank" rel="noopener noreferrer" aria-label="Dyson 百貨首頁"><img id="brand-logo" class="brand-logo" src="./assets/images/brand/dyson-logo-white.png" alt="Dyson" width="1702" height="591" fetchpriority="high"></a><nav aria-label="功能選單"><button id="progress-open" type="button">保存紀錄</button><button id="vouchers-open" type="button">活動玩法</button><div class="audio-menu"><button id="audio-open" type="button" aria-expanded="false" aria-controls="audio-panel">音訊<span class="audio-indicator" aria-hidden="true"></span></button>
+<header class="site-header"><a class="brand" data-analytics-button="Dyson 百貨首頁" href="https://shop.hengstyle.com/site/dyson" target="_blank" rel="noopener noreferrer" aria-label="Dyson 百貨首頁"><img id="brand-logo" class="brand-logo" src="./assets/images/brand/dyson-logo-white.png" alt="Dyson" width="1702" height="591" fetchpriority="high"></a><nav aria-label="功能選單"><button id="progress-open" data-analytics-button="保存紀錄" type="button">保存紀錄</button><button id="vouchers-open" data-analytics-button="活動玩法" type="button">活動玩法</button><div class="audio-menu"><button id="audio-open" data-analytics-button="音訊" type="button" aria-expanded="false" aria-controls="audio-panel">音訊<span class="audio-indicator" aria-hidden="true"></span></button>
 <section id="audio-panel" class="audio-panel" aria-labelledby="audio-title" hidden>
  <div class="audio-panel-heading"><h2 id="audio-title">音訊</h2><button id="audio-close" type="button" aria-label="收起音訊面板">×</button></div>
  <div class="music-heading"><strong>聖誕旋律</strong></div><p id="music-now" role="status" aria-live="polite"></p>
@@ -159,7 +159,7 @@
  <div id="game-experience" class="experience">
   <section id="globe-section" class="globe-section" aria-label="水晶球佈置">
    <div id="globe-stage" class="globe-stage"><div id="globe-wrapper"><img id="empty-globe" src="./assets/images/scene/snow-globe-background.webp?rev=20261027-5&opt=20261120" alt="深藍雪境中的 Dyson 水晶球，球內鋪有薄雪，等待加入每日收藏。" width="1168" height="1346"><canvas id="snow-canvas" tabindex="-1" aria-label="水晶球收藏擺放區"></canvas><div id="scene-loading" class="is-busy" role="status" hidden>正在準備冬日雪境…</div><div id="scene-tip" hidden></div><div id="show-greeting" class="show-greeting" role="status" aria-live="polite" hidden>MERRY CHRISTMAS</div></div></div>
-   <div class="globe-actions"><button id="wind-button" aria-pressed="false">啟動 dyson 氣流倍增</button><button id="edit-toggle" aria-pressed="false" aria-expanded="false" aria-controls="scene-tools">聖誕裝飾調整</button></div>
+   <div class="globe-actions"><button id="wind-button" data-analytics-button="啟動氣流倍增" aria-pressed="false">啟動 dyson 氣流倍增</button><button id="edit-toggle" data-analytics-button="聖誕裝飾調整" aria-pressed="false" aria-expanded="false" aria-controls="scene-tools">聖誕裝飾調整</button></div>
    <div id="show-controls" class="show-controls" hidden><button id="show-replay" type="button">播放星光秀</button><button id="show-stop" type="button" hidden>停止演出</button><span>9.5 秒 · 可隨時重播</span><div class="show-banner-slot"><div id="show-banner" class="show-banner" hidden><span>CHRISTMAS LIGHT SHOW</span><strong id="show-phase" role="status" aria-live="polite"></strong><div class="show-track"><i id="show-progress"></i></div></div></div></div>
    <div id="scene-tools" class="scene-tools" aria-label="聖誕裝飾調整工具" hidden><div class="scene-tool-actions"><button id="motion-toggle" type="button" aria-pressed="true">暫停動態</button></div><p id="scene-edit-hint">先點選球內物件，再調整大小、旋轉或還原擺放。</p>
 
@@ -183,7 +183,7 @@
    <div class="progress-label"><span>已開放物件</span><span id="progress-count">0 / 25</span></div><div class="progress-track"><div id="progress-fill"></div></div>
    <div id="calendar-grid" class="calendar-grid" aria-label="12 月每日禮盒"></div>
    <div id="calendar-key" class="calendar-key" aria-label="日期狀態說明"></div>
-   <div class="calendar-card-entry"><button id="card-open" class="gold-button" type="button" disabled>製作聖誕卡片</button></div>
+   <div class="calendar-card-entry"><button id="card-open" data-analytics-button="製作聖誕卡片" class="gold-button" type="button" disabled>製作聖誕卡片</button></div>
    </div>
   </section>
  </div>
@@ -325,7 +325,7 @@
 </main>
 <nav class="mobile-workspace-actions" aria-label="雪境快捷操作">
  <button id="mobile-collection-open" class="gold-button" type="button" aria-haspopup="dialog" aria-controls="mobile-collection">佈置水晶球</button>
- <button id="mobile-card-open" class="gold-button" type="button" aria-haspopup="dialog" disabled>製作卡片</button>
+ <button id="mobile-card-open" data-analytics-button="製作聖誕卡片" class="gold-button" type="button" aria-haspopup="dialog" disabled>製作卡片</button>
 </nav>
 <dialog id="mobile-collection" class="mobile-collection" aria-labelledby="mobile-collection-title">
  <div class="mobile-collection-top">
@@ -341,7 +341,7 @@
   </div>
  </section>
  <div class="mobile-collection-actions">
-  <button id="mobile-collection-card" class="gold-button" type="button" aria-haspopup="dialog" disabled>製作卡片</button>
+  <button id="mobile-collection-card" data-analytics-button="製作聖誕卡片" class="gold-button" type="button" aria-haspopup="dialog" disabled>製作卡片</button>
  </div>
 </dialog>
 <dialog id="card-dialog" class="card-dialog" aria-labelledby="card-title"><button class="dialog-close" data-close="card-dialog" aria-label="關閉">×</button><p class="eyebrow">A LITTLE WORLD, JUST FOR YOU</p><h2 id="card-title">寄一份聖誕心意</h2><form id="card-form" class="card-form card-workspace" novalidate>
@@ -373,9 +373,9 @@
 
 
 <script src="./assets/js/config.js?v=20261126-starter-items-r4"></script>
-<script src="./assets/js/analytics.js?v=20261201-draw-r11"></script>
+<script src="./assets/js/analytics.js?v=20261202-button-ga-r12"></script>
 <script src="./assets/js/gift-effects.js?v=20261120-production-133r1"></script>
-<script src="./assets/js/gift-draw.js?v=20261201-draw-r11"></script>
-<script src="./assets/js/app.js?v=20261201-download-name-r12"></script>
+<script src="./assets/js/gift-draw.js?v=20261202-button-ga-r12"></script>
+<script src="./assets/js/app.js?v=20261202-button-ga-r12"></script>
 
 </body></html>

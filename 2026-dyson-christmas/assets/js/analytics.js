@@ -11,11 +11,11 @@
     'progress_open','progress_save','progress_save_error','passport_complete',
     'gift_view','gift_collect','gift_draw','globe_item_change','starlight_show','globe_control',
     'card_open','card_form_ready','card_generate_start','card_generate','card_download','card_share_click','card_share',
-    'coupon_open','coupon_view','coupon_click','coupon_copy','product_click'
+    'coupon_open','coupon_view','coupon_click','coupon_copy','product_click','campaign_button_click'
   ]);
   const allowed=new Set([
     'gift_day','gift_name','gift_type','draw_result','product_model','action','card_format','status','method',
-    'coupon_id','entry_point','attendance_days','link_url','collected_count','placed_count','unlocked_count','has_voice','has_bgm'
+    'coupon_id','entry_point','button_name','attendance_days','link_url','collected_count','placed_count','unlocked_count','has_voice','has_bgm'
   ]);
   const common={page_type:config.page_type,activity_id:config.activity_id,activity_name:config.activity_name,brand_name:config.brand_name};
   function safeURL(value,attribution=false){

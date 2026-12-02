@@ -2888,6 +2888,16 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 
+function trackCampaignButton(event){
+  const button=event.target.closest?.('[data-analytics-button]');
+  if(!button||button.disabled)return;
+  if(event.type==='auxclick'&&(event.button!==1||!button.matches('a[href]')))return;
+  if(button.id==='wind-button'&&button.getAttribute('aria-pressed')==='true')return;
+  trackActivity('campaign_button_click',{button_name:button.dataset.analyticsButton});
+}
+document.addEventListener('click',trackCampaignButton,true);
+document.addEventListener('auxclick',trackCampaignButton,true);
+
 document.addEventListener('click',event=>{
   const a=event.target.closest?.('a.product-link,#product-link');
   if(a){const found=BASE_CONFIG.items.find(i=>i.product&&validatedProductURL(i.product.url)===a.href);trackActivity('product_click',{...(found?giftAnalytics(found.day):{}),link_url:a.href});}
