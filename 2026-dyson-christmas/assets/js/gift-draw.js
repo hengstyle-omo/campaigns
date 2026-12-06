@@ -46,7 +46,6 @@
   const wallet = byId('draw-wallet');
   const giftGroup = byId('draw-gifts');
   const mobileDrawReminder = byId('mobile-draw-reminder');
-  const passportButton = byId('draw-passport-open');
   const passportTicket = byId('draw-passport-ticket');
   const stage = byId('draw-stage');
   stage.style.setProperty('--draw-touch-preview', touchPreviewDuration + 'ms');
@@ -60,9 +59,6 @@
   let activeDate = '';
   let pending = null;
   let actionError = '';
-  let passport = {};
-  let passportOpening = null;
-  const previewOpened = new Set();
   let layoutDate;
   let previewLayout;
   let appliedLayout;
@@ -239,52 +235,18 @@
     }));
   }
 
-  function hasOpenedPassport() {
-    if (!passport.key) return false;
-    if (passport.preview) return previewOpened.has(passport.key);
-    try { return localStorage.getItem(passport.key) === 'true'; } catch { return passport.opened === true; }
-  }
-
-  function renderPassport() {
-    const opening = Boolean(passportOpening && passportOpening === passport.key);
-    const opened = hasOpenedPassport() && !opening;
+  function setPassportReward({ key, label, preview }) {
+    const eligible = Boolean(key);
     const progress = byId('draw-passport-progress');
-    const attendance = passport.label || (passport.key ? '已打卡 5／5 天' : '已打卡 0／5 天');
-    const message = opened ? attendance + ' · 兌換券已解鎖' : opening ? '正在拆開 5 日回禮…' : attendance;
+    const attendance = label || (eligible ? '已打卡 5／5 天' : '已打卡 0／5 天');
+    const message = eligible ? attendance + ' · 兌換券已解鎖' : attendance;
     if (progress.textContent !== message) progress.textContent = message;
-    passportButton.hidden = !passport.key || opened;
-    passportButton.disabled = opening;
-    passportButton.classList.toggle('draw-passport-opening', opening);
-    passportTicket.hidden = !opened;
-    if (opened && !passport.preview) passportTicket.href = prizeURL('passport');
+
+    passportTicket.hidden = !eligible;
+    if (eligible && !preview) passportTicket.href = prizeURL('passport');
     else passportTicket.removeAttribute('href');
-    byId('draw-passport-cta').textContent = passport.preview ? '管理員模擬 · 領券連結預覽' : '領取兌換券';
+    byId('draw-passport-cta').textContent = preview ? '管理員模擬 · 領券連結預覽' : '領取兌換券';
   }
-
-  function setPassportReward(state) {
-    passport = { ...state, opened: passport.key === state.key && passport.opened };
-    renderPassport();
-  }
-
-  passportButton.addEventListener('click', async () => {
-    if (!passport.key || passportOpening || hasOpenedPassport()) return;
-    const { key, preview } = passport;
-    passportOpening = key;
-    renderPassport();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      await new Promise(resolve => setTimeout(resolve, 550));
-    }
-    if (preview) previewOpened.add(key);
-    else {
-      if (passport.key === key) passport.opened = true;
-      try { localStorage.setItem(key, 'true'); } catch { /* Keep the result available for this session. */ }
-    }
-    passportOpening = null;
-    renderPassport();
-    if (passport.key === key) {
-      if (!passport.preview) passportTicket.focus({ preventScroll: true });
-    }
-  });
 
   function displayDate(day) {
     return day.slice(5).replace('-', '/');
@@ -616,9 +578,6 @@
   byId('draw-view').addEventListener('click', () => byId('draw-coupons').focus({ preventScroll: true }));
   window.addEventListener('storage', event => {
     if (event.key === drawKey || event.key === null) render();
-    if (event.key === passport.key || event.key === null) {
-      renderPassport();
-    }
   });
   function syncDate(date, { cardCompleted: completed = cardCompleted, preview = drawKey !== formalDrawKey } = {}) {
     activityDate = date;
@@ -643,7 +602,7 @@
       showError();
     }
   });
-  window.DysonTestDraw = { date: () => activeDate, complete, syncDate, setPassportReward, hasOpenedPassport, openResult, setAmbientAnimals: animals => effects?.setAnimals(animals) };
-  renderPassport();
+  window.DysonTestDraw = { date: () => activeDate, complete, syncDate, setPassportReward, openResult, setAmbientAnimals: animals => effects?.setAnimals(animals) };
+  setPassportReward({});
   render();
 })();
