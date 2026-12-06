@@ -2,7 +2,8 @@
 <html lang="zh-Hant" data-activity-environment="production">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141c">
-<title>Dyson 璀璨雪境｜25 日聖誕收藏</title>
+<title>2026 Dyson 聖誕倒數日曆｜製作聖誕卡片・解鎖聖誕禮物</title>
+<meta name="description" content="2026 年 12 月 1–25 日，來 Dyson 聖誕倒數日曆佈置水晶球、製作聖誕卡片。下載或分享卡片一次，即可解鎖每日抽獎，有機會抽中千元優惠券。">
 <link rel="canonical" href="https://hengstyle-omo.github.io/campaigns/2026-dyson-christmas/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hengstyle-omo.github.io/campaigns/2026-dyson-christmas/">
@@ -95,7 +96,7 @@
 <template id="activity-rules-template">
   <section class="activity-rules-section">
    <h3>活動時間｜2026.12.01－12.25</h3>
-   <p>每日解鎖聖誕驚喜，打造專屬 Dyson 聖誕水晶球！</p>
+   <p>這個聖誕節，來 Dyson 聖誕倒數日曆佈置水晶球，製作並分享自己的聖誕卡片。下載或分享卡片一次，就能在同一瀏覽器天天拆聖誕禮物，有機會抽中 Dyson $1,000 優惠券。</p>
    <p>活動期間每日 00:00（UTC+8）解鎖全新聖誕裝飾，可自由選擇當日及先前已解鎖的物件，打造專屬聖誕雪境。尚未開放的日期將維持鎖定，已解鎖的裝飾可於活動期間隨時使用，重新布置水晶球。</p>
   </section>
   <section class="activity-rules-section">
@@ -142,7 +143,7 @@
 <dialog id="admin-auth-dialog" class="admin-auth-dialog" aria-labelledby="admin-auth-title" aria-describedby="admin-auth-description">
  <button class="dialog-close mobile-admin-close" data-close="admin-auth-dialog" type="button" aria-label="關閉管理員驗證">×</button>
  <p class="eyebrow">ADMIN ACCESS</p><h2 id="admin-auth-title">管理員驗證</h2>
- <p id="admin-auth-description">此帳號需要驗證碼，才能載入進度與日期模擬。</p><p id="admin-auth-email" class="admin-auth-email"></p>
+ <p id="admin-auth-description">請輸入驗證碼。</p><p id="admin-auth-email" class="admin-auth-email"></p>
  <form id="admin-auth-form"><label for="admin-auth-code">管理員驗證碼<input id="admin-auth-code" type="password" minlength="16" maxlength="128" autocomplete="current-password" required></label><p id="admin-auth-message" role="status" aria-live="polite"></p><div class="admin-auth-actions"><button id="admin-auth-cancel" type="button">切換 Email</button><button id="admin-auth-submit" class="gold-button" type="submit">驗證並繼續</button></div></form>
 </dialog>
 <header class="site-header"><a class="brand" data-analytics-button="Dyson 百貨首頁" href="https://shop.hengstyle.com/site/dyson" target="_blank" rel="noopener noreferrer" aria-label="Dyson 百貨首頁"><img id="brand-logo" class="brand-logo" src="./assets/images/brand/dyson-logo-white.png" alt="Dyson" width="1702" height="591" fetchpriority="high"></a><nav aria-label="功能選單"><button id="progress-open" data-analytics-button="保存紀錄" type="button">保存紀錄</button><button id="vouchers-open" data-analytics-button="活動玩法" type="button">活動玩法</button><div class="audio-menu"><button id="audio-open" data-analytics-button="音訊" type="button" aria-expanded="false" aria-controls="audio-panel">音訊<span class="audio-indicator" aria-hidden="true"></span></button>
@@ -153,9 +154,9 @@
  <label class="music-volume">音樂音量<input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.28" aria-label="背景音樂音量"></label>
  <div class="music-caption"><span>12/7、12/25 收藏解鎖</span><button id="music-credits-open" type="button">音樂來源</button></div><audio id="music-player" preload="none"></audio>
 </section></div></nav></header>
-<div id="preview-banner" class="preview-banner" hidden>企劃預覽模式 · 測試收藏不計入正式紀錄 <button id="preview-exit">回到正式日期</button></div>
+<div id="preview-banner" class="preview-banner" hidden>預覽模式 <button id="preview-exit">回到正式日期</button></div>
 <main>
- <section class="intro"><h1>把聖誕 <span>一點一點收藏</span></h1><p>玩遊戲收藏聖誕驚喜，傳送專屬祝福，解鎖<strong>限量優惠券</strong>。</p></section>
+ <section class="intro"><h1>把聖誕 <span>一點一點收藏</span></h1><p>來 Dyson 聖誕倒數日曆佈置水晶球、製作聖誕卡片，天天拆禮物抽<strong>限量千元優惠券</strong>。</p></section>
  <div id="game-experience" class="experience">
   <section id="globe-section" class="globe-section" aria-label="水晶球佈置">
    <div id="globe-stage" class="globe-stage"><div id="globe-wrapper"><img id="empty-globe" src="./assets/images/scene/snow-globe-background.webp?rev=20261027-5&opt=20261120" alt="深藍雪境中的 Dyson 水晶球，球內鋪有薄雪，等待加入每日收藏。" width="1168" height="1346"><canvas id="snow-canvas" tabindex="-1" aria-label="水晶球收藏擺放區"></canvas><div id="scene-loading" class="is-busy" role="status" hidden>正在準備冬日雪境…</div><div id="scene-tip" hidden></div><div id="show-greeting" class="show-greeting" role="status" aria-live="polite" hidden>MERRY CHRISTMAS</div></div></div>
@@ -175,7 +176,7 @@
    <div class="calendar-heading"><div class="calendar-heading-main"><p class="eyebrow">DECEMBER 01 — 25</p><div class="calendar-title-row"><h2 id="game-calendar-title" tabindex="-1">每日解鎖｜聖誕倒數日曆</h2></div></div><div class="calendar-tools"><span id="today-label" class="date-pill"></span><button id="quick-sim-toggle" type="button" aria-expanded="false" aria-controls="quick-sim-panel">模擬日期</button></div></div>
    <div id="today-card" class="today-card"><p id="today-kicker" class="eyebrow"></p><h3 id="today-title"></h3><button id="today-open" class="gold-button"></button></div>
    <section id="quick-sim-panel" class="quick-sim-panel" aria-label="模擬日期" hidden>
-    <div class="sim-panel-heading"><span>日期模擬 · 台灣時間</span></div>
+    <div class="sim-panel-heading"><span>日期模擬</span></div>
     <label class="sim-date-label" for="sim-date">模擬今天是<input id="sim-date" type="date" value="2026-12-01" min="2026-11-30" max="2026-12-26"></label>
     <p id="quick-sim-note" role="status" aria-live="polite"></p>
     <div class="sim-panel-footer"><button id="quick-sim-done" type="button">完成／收起</button><button id="quick-sim-exit" type="button">結束模擬</button></div>
@@ -321,7 +322,7 @@
   <div id="bonus-grid" class="collection-grid"></div>
  </details>
  <div class="shop-entry"><a class="shop-home-link" href="https://shop.hengstyle.com/site/dyson" target="_blank" rel="noopener noreferrer">Dyson 百貨首頁</a></div>
- <footer class="campaign-footer"><span>Dyson · 2026 聖誕收藏｜hengstyle 恆隆行</span><button id="studio-open">企劃預覽與 25 天內容管理</button></footer>
+ <footer class="campaign-footer"><span>Dyson · 2026 聖誕收藏｜hengstyle 恆隆行</span><button id="studio-open">管理</button></footer>
 </main>
 <nav class="mobile-workspace-actions" aria-label="雪境快捷操作">
  <button id="mobile-collection-open" class="gold-button" type="button" aria-haspopup="dialog" aria-controls="mobile-collection">佈置水晶球</button>
@@ -351,13 +352,12 @@
 <div class="card-save-actions"><button id="card-download" type="button" disabled>下載圖片</button><button id="card-share" type="button" disabled>分享圖片</button><button id="card-share-game" data-analytics-button="分享遊戲" type="button">分享遊戲</button></div><p id="card-status" class="card-status" role="status" aria-live="polite"></p><div class="card-share-options"><button id="card-share-file" type="button" hidden>只分享圖片</button></div><button id="draw-from-card" type="button" hidden>挑選今日禮物</button><textarea id="card-share-text" aria-label="分享文案與活動連結" readonly hidden></textarea></div></div></form></dialog>
 <dialog id="item-dialog" aria-labelledby="item-title"><button class="dialog-close" data-close="item-dialog" aria-label="關閉">×</button><p id="item-day" class="eyebrow"></p><div id="item-visual" class="item-visual"></div><p id="item-kind" class="small-label"></p><h2 id="item-title"></h2><p id="item-description"></p><section id="item-product" class="product-intro" aria-label="產品介紹" hidden><h3 id="product-features-title">產品亮點</h3><ul id="product-features"></ul><a id="product-link" class="product-link" target="_blank" rel="noopener noreferrer" hidden>了解產品詳情 ↗</a><span id="product-link-pending" class="product-link-pending">產品詳情準備中</span></section><p id="item-music" class="item-music" hidden></p><button id="item-placement" class="gold-button"></button><button id="item-replay" class="secondary-button" hidden>重播星光秀</button></dialog>
 <dialog id="music-credits-dialog" aria-labelledby="music-credits-title"><button class="dialog-close" data-close="music-credits-dialog" aria-label="關閉">×</button><p class="eyebrow">MUSIC CREDITS</p><h2 id="music-credits-title">聖誕旋律與授權</h2><p class="dialog-subtitle">以下為 Kevin MacLeod 提供的 CC BY 4.0 授權錄音，依授權標示作者與來源。可免費用於商業活動。</p><div id="music-credits-list"></div></dialog>
-<dialog id="studio-dialog" class="studio-dialog" aria-labelledby="studio-title"><button class="dialog-close" data-close="studio-dialog" aria-label="關閉">×</button><p class="eyebrow">CAMPAIGN STUDIO · PREVIEW</p><h2 id="studio-title">25 天內容與場景預覽</h2><p class="dialog-subtitle">此為企劃預覽入口，並非具登入驗證的管理後台。模擬收藏與擺放保存在同一參加者列的獨立模擬欄位。</p>
-<details id="cloud-settings" hidden><summary>管理設定：連接 Google Sheet</summary><p>先將 DysonProgress.gs 貼入 Sheet 的 Apps Script，設定 GitHub 網域、執行 setup，部署為網頁應用程式。</p><label for="cloud-endpoint">部署網址（/exec）</label><input id="cloud-endpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button id="cloud-save-export" type="button" class="gold-button">套用並下載 config.js</button><p id="cloud-summary"></p><p id="cloud-settings-status" role="status"></p></details>
- <div class="preview-controls"><label>預覽日期<input id="preview-date" type="date" value="2026-12-01" min="2026-11-30" max="2026-12-26"></label><button id="preview-start" class="gold-button">模擬當日</button><button id="preview-fill">收藏至此日（不放入）</button><button id="preview-clear">清空測試進度</button><button id="studio-export">下載活動設定 config.js</button></div>
- <p class="studio-note">產品圖可在下表替換，建議透明 PNG／WebP。HD19、SV50、HJ10、BP10 已使用獨立透明產品圖；BP10 的了解詳情連結待補。HD19、SV50、HJ10 商品專屬券沿用既有序號；任一主機優惠序號與使用期限可於下方設定。護照夾好禮為櫃位兌換，不使用折價序號。</p>
+<dialog id="studio-dialog" class="studio-dialog" aria-labelledby="studio-title"><button class="dialog-close" data-close="studio-dialog" aria-label="關閉">×</button><p class="eyebrow">CAMPAIGN STUDIO · PREVIEW</p><h2 id="studio-title">25 天內容與場景預覽</h2>
+<details id="cloud-settings" hidden><summary>連線設定</summary><label for="cloud-endpoint">連線網址</label><input id="cloud-endpoint" type="url" autocomplete="off"><button id="cloud-save-export" type="button" class="gold-button">套用並下載</button><p id="cloud-summary"></p><p id="cloud-settings-status" role="status"></p></details>
+ <div class="preview-controls"><label>預覽日期<input id="preview-date" type="date" value="2026-12-01" min="2026-11-30" max="2026-12-26"></label><button id="preview-start" class="gold-button">模擬當日</button><button id="preview-fill">收藏至此日（不放入）</button><button id="preview-clear">清空測試進度</button><button id="studio-export">下載設定</button></div>
+ 
  <div id="asset-persistence" class="studio-note"></div><div class="table-scroll"><table class="studio-table"><thead><tr><th>日期</th><th>預覽</th><th>類型與項目</th><th>當日效果</th><th>產品介紹</th><th>素材</th><th>調整</th></tr></thead><tbody id="studio-table-body"></tbody></table></div>
- <details class="config-editor"><summary>編輯內容與優惠設定</summary><p>可修改每日名稱、產品型號、介紹、最多三項特色及 HTTPS 詳情連結。五份禮遇包含四張商品優惠券與累積登入 5 天的 Dyson 護照夾好禮。可調整顯示文字與期限，請保留解鎖條件；領券網址沿用本活動的恆隆行優惠券連結。</p><label class="config-label" for="config-json">25 天內容與產品介紹</label><textarea id="config-json" spellcheck="false" aria-label="25天內容設定 JSON"></textarea><label class="config-label" for="reward-json">五份禮遇顯示設定</label><textarea id="reward-json" class="reward-json" spellcheck="false" aria-label="五份禮遇設定 JSON"></textarea><p>本活動的購物優惠券採每日拆禮物抽獎；護照夾兌換券需填寫 Email 並同步累積登入滿 5 天。管理員模擬僅供預覽，不開啟實際領券連結。</p><div class="config-actions"><button id="config-save" class="gold-button">套用設定</button><button id="config-reset">還原草案設定</button></div><p id="config-status" role="status"></p></details>
- <p class="studio-note">連接 Google Sheet 後，正式領取以後端台灣時間檢查。日期模擬只供 Sheet 勾選的管理者測試；限定動物另由「是否有專屬收藏」控制，模擬進度不混入正式收藏。管理員需輸入驗證碼；一般參加者仍以 Email 保存進度，不驗證信箱持有人。</p>
+ <details class="config-editor"><summary>編輯內容與優惠設定</summary><label class="config-label" for="config-json">25 天內容與產品介紹</label><textarea id="config-json" spellcheck="false" aria-label="25天內容設定 JSON"></textarea><label class="config-label" for="reward-json">五份禮遇顯示設定</label><textarea id="reward-json" class="reward-json" spellcheck="false" aria-label="五份禮遇設定 JSON"></textarea><div class="config-actions"><button id="config-save" class="gold-button">套用設定</button><button id="config-reset">還原草案設定</button></div><p id="config-status" role="status"></p></details>
 </dialog>
 <aside id="onboarding-guide" class="onboarding-guide" aria-label="首次進站導覽" hidden>
  <p id="onboarding-message" role="status"></p>
