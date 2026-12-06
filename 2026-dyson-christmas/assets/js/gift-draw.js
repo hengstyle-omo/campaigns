@@ -207,7 +207,7 @@
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.className = 'draw-coupon-claim';
-        link.textContent = '立即領取優惠券 ↗';
+        link.textContent = '立即領取優惠券';
         bindCouponClick(link, id);
         claim = link;
       }
@@ -258,7 +258,7 @@
     passportTicket.hidden = !opened;
     if (opened && !passport.preview) passportTicket.href = prizeURL('passport');
     else passportTicket.removeAttribute('href');
-    byId('draw-passport-cta').textContent = passport.preview ? '管理員模擬 · 領券連結預覽' : '領取兌換券 ↗';
+    byId('draw-passport-cta').textContent = passport.preview ? '管理員模擬 · 領券連結預覽' : '領取兌換券';
   }
 
   function setPassportReward(state) {

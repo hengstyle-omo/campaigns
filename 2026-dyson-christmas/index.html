@@ -79,6 +79,17 @@
       margin: 10px 0 0;
     }
   }
+  .draw-passport-actions .draw-passport-ticket {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid #ebc68d;
+    border-radius: 7px;
+    line-height: 1.25;
+    text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -246,7 +257,7 @@
         <div class="draw-passport-actions">
           <button id="draw-passport-checkin" class="gold-button" type="button">簽到</button>
           <button id="draw-passport-open" data-analytics-button="拆開 5 日回禮" class="gold-button" type="button" hidden>拆開 5 日回禮</button>
-          <a id="draw-passport-ticket" class="gold-button draw-passport-ticket" target="_blank" rel="noopener noreferrer" hidden><span id="draw-passport-cta">領取兌換券 ↗</span></a>
+          <a id="draw-passport-ticket" class="gold-button draw-passport-ticket" target="_blank" rel="noopener noreferrer" hidden><span id="draw-passport-cta">領取兌換券</span></a>
         </div>
       </div>
       <ol id="draw-passport-days" class="participation-grid draw-passport-days" aria-label="五天簽到進度"></ol>
@@ -269,7 +280,7 @@
       <img id="draw-prize-image" alt="" width="88" height="88" hidden>
       <figcaption id="draw-prize-kind"></figcaption>
     </figure>
-    <a id="draw-prize-claim" class="gold-button" target="_blank" rel="noopener noreferrer" hidden>立即領取優惠券 ↗</a>
+    <a id="draw-prize-claim" class="gold-button" target="_blank" rel="noopener noreferrer" hidden>立即領取優惠券</a>
   </div>
   <section id="draw-prize-info" class="draw-prize-info" aria-labelledby="draw-prize-info-title" hidden>
     <h3 id="draw-prize-info-title"><small>適用商品介紹</small><span id="draw-prize-product-name"></span></h3>
@@ -375,7 +386,7 @@
 <script src="./assets/js/config.js?v=20261126-starter-items-r4"></script>
 <script src="./assets/js/analytics.js?v=20261202-button-ga-r12"></script>
 <script src="./assets/js/gift-effects.js?v=20261120-production-133r1"></script>
-<script src="./assets/js/gift-draw.js?v=20261202-button-ga-r12"></script>
+<script src="./assets/js/gift-draw.js?v=20261206-coupon-buttons-r12"></script>
 <script src="./assets/js/app.js?v=20261202-button-ga-r12"></script>
 
 </body></html>
