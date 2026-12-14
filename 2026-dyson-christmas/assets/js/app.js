@@ -758,7 +758,8 @@ function syncOnboarding({reveal=false}={}){
   if(step>0&&step<6){
     if(!firstSnowAvailable&&step<=2)step=4;
     if(firstSnowAvailable&&step<=2){
-      if(isPlaced(1)){
+      const mobileCollectionOpen=mobileViewport.matches&&dialog?.id==='mobile-collection';
+      if(isPlaced(1)||mobileCollectionOpen&&ownedDays().some(isPlaced)){
         if(!dialog||dialog.id==='mobile-collection'){onboardingStep=step=4;safeWrite(onboardingKey,step);}
       }
       else if(dialog?.id==='item-dialog'&&Number(currentModalDay)===1){
@@ -769,9 +770,7 @@ function syncOnboarding({reveal=false}={}){
         target=$('item-placement');
       }else if(mobileViewport.matches){
         step=1;
-        target=dialog?.id==='mobile-collection'
-          ?$('mobile-collection-pages').querySelector('.mobile-collection-tile[data-day="1"]')
-          :!dialog?$('mobile-collection-open'):null;
+        target=dialog?.id==='mobile-collection'?$('mobile-collection-pages'):!dialog?$('mobile-collection-open'):null;
       }else if(!dialog){
         step=1;
         target=$('calendar-grid').querySelector('[data-day="1"]');
@@ -872,12 +871,14 @@ async function openDay(d){
 function togglePlacement(d,{fromCollection=false}={}){
   if(dayState(d)!=='owned')return;
   const placed=!isPlaced(d);state().placement[d]=placed;trackActivity('globe_item_change',{...giftAnalytics(d),action:placed?'add':'remove',placed_count:ownedDays().filter(isPlaced).length});
+  const mobileCollectionPlacement=mobileViewport.matches&&(fromCollection||$('mobile-collection').open);
+  const advancePlacementGuide=placed&&(Number(d)===1||mobileCollectionPlacement)&&(onboardingStep===1||onboardingStep===2);
   if(placed&&(Number(d)===24||(Number(d)===12&&isPlaced(24))))state().layouts[24]=starAboveTreeLayout(getLayout(24),getLayout(12));
   if(placed&&canAdjustItem(d))selectItem(d);
   if(!placed&&selectedDay===d)selectItem(null);
   if(Number(d)===25&&!placed)stopShow(false);
   persist();renderUI({placementDay:d});if($('item-dialog').open){if(Number(currentModalDay)===Number(d))closeDialog('item-dialog');else renderItemDialog();}drawFrame(0,performance.now());
-  if(placed&&(Number(d)===1||mobileViewport.matches&&fromCollection)&&(onboardingStep===1||onboardingStep===2))setOnboardingStep(4);
+  if(advancePlacementGuide)setOnboardingStep(4);
   if(placed&&canAdjustItem(d))status(`「${item(d).name}」已放入，可直接拖曳；大小與旋轉請用「聖誕裝飾調整」。`);
   if(!placed)status(`「${item(d).name}」已移出水晶球。`);
   if(Number(d)===25&&placed)startShow({scrollToGlobe:!fromCollection});
